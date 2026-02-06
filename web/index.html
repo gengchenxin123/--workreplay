@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>互联网嘴替｜可复制高质量回复</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-content">
+          <div class="logo">💬 沟通辅助助手</div>
+          <h1 class="hero-title">高情商回复，<br>一键生成</h1>
+          <p class="hero-desc">
+            不知道怎么回消息？担心措辞不当引发冲突？<br>
+            交给 AI 沟通助手，帮你把“心里话”转化为得体、高效的“职场/社交语言”。
+          </p>
+          <div class="hero-steps">
+            <div class="step">
+              <span class="step-icon">🎯</span>
+              <span class="step-text">选对象</span>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+              <span class="step-icon">💡</span>
+              <span class="step-text">输意图</span>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+              <span class="step-icon">⚖️</span>
+              <span class="step-text">调语气</span>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+              <span class="step-icon">✨</span>
+              <span class="step-text">生成</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <div class="layout-grid">
+          <!-- 左侧：输入控制区 -->
+          <section class="card input-card">
+            <div class="card-header">
+              <h2>1. 场景描述</h2>
+              <button id="reset" class="btn-text">重置所有</button>
+            </div>
+            
+            <div class="form-grid">
+              <div class="field-group">
+                <label>沟通对象 <span class="required">*</span></label>
+                <div class="input-row">
+                  <select id="targetPreset" class="select-main">
+                    <option value="老板">老板</option>
+                    <option value="同事">同事</option>
+                    <option value="下属">下属</option>
+                    <option value="朋友">朋友</option>
+                    <option value="父母">父母</option>
+                    <option value="伴侣">伴侣</option>
+                    <option value="客服">客服</option>
+                    <option value="网友">网友</option>
+                    <option value="_custom">自定义…</option>
+                  </select>
+                  <input id="targetCustom" type="text" class="input-main hidden" placeholder="例如：合租室友" />
+                </div>
+                <input id="relationship" type="text" class="input-sub" placeholder="关系备注：直属上级 / 亲妈 / 前任 (可选)" />
+              </div>
+
+              <div class="field-group">
+                <label>应用场景 <span class="required">*</span></label>
+                <select id="scenario" class="select-main">
+                  <option value="职场">👔 职场沟通</option>
+                  <option value="家庭">🏠 家庭琐事</option>
+                  <option value="朋友社交">🍻 朋友社交</option>
+                  <option value="客服投诉">📞 客服投诉</option>
+                  <option value="网络对线">⌨️ 观点讨论</option>
+                  <option value="社媒评论">💬 社媒评论</option>
+                  <option value="其他">🧩 其他</option>
+                </select>
+              </div>
+
+              <div class="field-group full-width">
+                <label>核心意图/原始表达 <span class="required">*</span></label>
+                <textarea id="intent" rows="5" placeholder="例：老板非要下班前开会，我不想去。&#10;或者直接粘贴对方发来的话。"></textarea>
+                <div class="help-text">请直接描述你的真实想法或诉求，AI 会帮你进行专业化润色。</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 中间：风格控制区 -->
+          <section class="card control-card">
+            <div class="card-header">
+              <h2>2. 语气设定</h2>
+            </div>
+
+            <div class="control-group">
+              <label>强硬指数：<span id="intensityVal">35</span>% <span id="intensityEmoji">😐</span></label>
+              <input id="intensity" type="range" min="0" max="100" step="5" />
+              <div class="slider-labels">
+                <span>委婉</span>
+                <span>得体</span>
+                <span>坚定</span>
+                <span>强硬</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>沟通风格</label>
+              <div class="style-grid" id="styleChips">
+                <button class="style-btn" data-style="polite">
+                  <div class="btn-content">
+                    <span class="icon">🎩</span> 体面型
+                  </div>
+                  <div class="style-desc">职场 / 客户</div>
+                </button>
+                <button class="style-btn" data-style="straight">
+                  <div class="btn-content">
+                    <span class="icon">👊</span> 直球型
+                  </div>
+                  <div class="style-desc">效率 / 维权</div>
+                </button>
+                <button class="style-btn" data-style="green_tea">
+                  <div class="btn-content">
+                    <span class="icon">🍵</span> 委婉型
+                  </div>
+                  <div class="style-desc">回怼 / 阴阳</div>
+                </button>
+                <button class="style-btn" data-style="freakout">
+                  <div class="btn-content">
+                    <span class="icon">⚡️</span> 激烈型
+                  </div>
+                  <div class="style-desc">网络 / 对线</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>生成策略与模型</label>
+              <div class="input-row">
+                <select id="model" class="select-main">
+                  <option value="auto">智能</option>
+                  <option value="general">通用</option>
+                  <option value="strong">更强</option>
+                  <option value="cheap">更便宜</option>
+                </select>
+                <select id="strategy" class="select-main">
+                  <option value="direct">直接生成</option>
+                  <option value="polish">润色草稿</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <div id="error" class="error-msg"></div>
+              <button id="generate" class="btn-primary">
+                <span class="btn-icon">✨</span> 开始生成
+              </button>
+              </button>
+            </div>
+          </section>
+
+          <!-- 右侧：结果展示区 -->
+          <section class="card result-card">
+            <div class="card-header">
+              <h2>3. 建议回复</h2>
+              <div class="actions">
+                 <button id="copyText" class="btn-icon-only" title="复制">📋</button>
+              </div>
+            </div>
+            
+            <div class="result-container" id="resultContainer">
+              <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <p>请在左侧填写信息并点击生成<br>AI 将为您提供专业的回复建议</p>
+              </div>
+              <div id="resultText" class="result-content hidden"></div>
+            </div>
+
+            <div id="provider" class="help-text"></div>
+
+            <div class="result-footer">
+               <button id="retry" class="btn-secondary hidden">🔄 不满意？重试</button>
+               <div class="feedback-toast" id="toast">已复制!</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 底部预设 -->
+        <section class="presets-section">
+          <h3>⚡️ 常用场景一键填充</h3>
+          <div id="presets" class="presets-scroll"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
